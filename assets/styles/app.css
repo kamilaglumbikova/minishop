@@ -1,3 +1,7 @@
 body {
     background-color: skyblue;
 }
+
+.product-wrapper {
+    margin-top: 50px;
+}

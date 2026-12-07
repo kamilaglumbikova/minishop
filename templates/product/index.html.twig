@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produkty{% endblock %}
+
+{% block body %}
+    <h1>Produkty</h1>
+    <ul>
+        {% for product in products %}
+            <li>
+                <a href="{{ path('product_show', {sku: product.sku}) }}">{{ product.name }}</a>
+                ({{ product.sku }}): {{ product.price|format_currency('CZK', {fraction_digit: 0}, locale='cs') }}
+            </li>
+        {% else %}
+            <li>Žádné produkty.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
