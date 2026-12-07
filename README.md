@@ -21,7 +21,7 @@ Aplikace pak běží na https://127.0.0.1:8000/products
 ## Co projekt umí
 
 - [x] Seznam a detail produktů (routing, controller, Twig)
-- [ ] Produkty v databázi (Doctrine)
+- [x] Produkty v databázi (Doctrine)
 - [ ] Formuláře a administrace
 - [ ] REST API
 - [ ] Testy
