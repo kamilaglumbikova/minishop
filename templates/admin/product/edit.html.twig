@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Form {{ product.name }}{% endblock %}
+
+{% block body %}
+
+<a href="{{ path('admin_product_list') }}">Zpět</a>
+
+{{ form(form) }}
+{% endblock %}
