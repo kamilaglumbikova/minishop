@@ -42,14 +42,12 @@ final class ProductController extends AbstractController
         ]);
     }
 
-    #[Route('/{sku}/edit', name: 'edit')]
-    public function edit(string $sku, ProductRepository $repository,Request $request, EntityManagerInterface $em): Response
+    #[Route('/{id}/edit', name: 'edit')]
+    public function edit(Product $product, Request $request, EntityManagerInterface $em): Response
     {
-        $product = $repository->findOneBy(['sku' => $sku])
-            ?? throw $this->createNotFoundException();
-
         $form = $this->createForm(ProductType::class, $product);
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
             $this->addFlash('success', 'Produkt uložen');
@@ -59,7 +57,7 @@ final class ProductController extends AbstractController
 
         return $this->render('admin/product/edit.html.twig', [
             'form' => $form,
-            'product' => $product
+            'product' => $product,
         ]);
     }
 }

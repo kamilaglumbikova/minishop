@@ -6,5 +6,8 @@
 
 <a href="{{ path('admin_product_list') }}">Zpět</a>
 
-{{ form(form) }}
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Uložit</button>
+{{ form_end(form) }}
 {% endblock %}

@@ -7,7 +7,7 @@
     <ul>
         {% for product in products %}
             <li>
-                <a href="{{ path('admin_product_edit', {sku: product.sku}) }}">{{ product.name }}</a>
+                <a href="{{ path('admin_product_edit', {id: product.id}) }}">{{ product.name }}</a>
                 ({{ product.sku }}): {{ product.price|format_currency('CZK', {fraction_digit: 0}, locale='cs') }}
             </li>
         {% else %}
