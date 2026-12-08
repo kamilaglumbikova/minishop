@@ -20,6 +20,9 @@
         {% endif %}
     </head>
     <body>
+        {% for message in app.flashes('success') %}
+            <div class="flash-success">{{ message }}</div>
+        {% endfor %}
         <nav>
             <a href="{{ path('product_list') }}">Seznam produktů</a>
         </nav>
