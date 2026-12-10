@@ -1,5 +1,28 @@
 body {
     background-color: skyblue;
+    padding: 5px 50px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a.active {
+    color: green;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 50px;
 }
 
 .product-wrapper {

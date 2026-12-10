@@ -1,3 +1,4 @@
+{% set route = app.request.attributes.get('_route') %}
 <!DOCTYPE html>
 <html lang="cs">
     <head>
@@ -23,9 +24,18 @@
         {% for message in app.flashes('success') %}
             <div class="flash-success">{{ message }}</div>
         {% endfor %}
-        <nav>
-            <a href="{{ path('product_list') }}">Seznam produktů</a>
-        </nav>
+        <header>
+            <h1>Minishop</h1>
+            <nav>
+                <a href="{{ path('product_list') }}" class="{{ route starts with 'product_'  ? 'active' }}">Seznam produktů</a>
+                <a href="{{ path('admin_product_list') }}" class="{{ route starts with 'admin_' ? 'active' }}">Administrace</a>
+            </nav>
+        </header>
+        
         {% block body %}{% endblock %}
+        <footer>
+            <a href="/">Minishop</a>
+            {{ "now"|date("Y") }}
+        </footer>
     </body>
 </html>

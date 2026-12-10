@@ -1,0 +1,3 @@
+{{ product.name }}
+({{ product.sku|sku_badge }}): {{ product.price|format_currency('CZK', {fraction_digit: 0}, locale='cs') }}
+- <a href="{{ path('product_show', {sku: product.sku}) }}">Detail</a>
