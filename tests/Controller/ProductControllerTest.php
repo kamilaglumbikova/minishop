@@ -22,4 +22,12 @@ final class ProductControllerTest extends WebTestCase
 
         $this->assertResponseStatusCodeSame(404);
     }
+
+    public function testDetailShowsProduct(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/products/MUG-01');
+
+        $this->assertResponseIsSuccessful();
+    }
 }
