@@ -30,10 +30,25 @@ Spusť server:
 
 Aplikace pak běží na https://127.0.0.1:8000/products
 
+## REST API
+
+| Metoda | Endpoint           | Popis              | Odpověď                  |
+| ------ | ------------------ | ------------------ | ------------------------ |
+| GET    | /api/products      | Seznam produktů    | 200                      |
+| GET    | /api/products/{id} | Detail produktu    | 200, 404                 |
+| POST   | /api/products      | Vytvoření produktu | 201, 422 (neplatná data) |
+| DELETE | /api/products/{id} | Smazání produktu   | 204, 404                 |
+
+Příklad vytvoření produktu:
+
+    curl -X POST http://127.0.0.1:8000/api/products \
+      -H "Content-Type: application/json" \
+      -d '{"name":"Čepice","sku":"CAP-01","price":399}'
+
 ## Co projekt umí
 
 - [x] Seznam a detail produktů (routing, controller, Twig)
 - [x] Produkty v databázi (Doctrine)
-- [ ] Formuláře a administrace
-- [ ] REST API
-- [ ] Testy
+- [x] Formuláře a administrace
+- [x] REST API
+- [x] Testy
