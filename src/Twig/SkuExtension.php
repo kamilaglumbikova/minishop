@@ -16,6 +16,6 @@ final class SkuExtension extends AbstractExtension
 
     public function skuBadge(string $sku): string
     {
-        return '<span class="badge">'.$sku.'</span>';
+        return '<span class="badge">'.htmlspecialchars($sku).'</span>';
     }
 }
