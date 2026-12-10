@@ -45,6 +45,34 @@ Příklad vytvoření produktu:
       -H "Content-Type: application/json" \
       -d '{"name":"Čepice","sku":"CAP-01","price":399}'
 
+## Testy
+
+Testy běží v prostředí `test` s vlastní SQLite databází, takže nepřepíšou tvoje data.
+
+1. Vytvoř soubor `.env.test.local`:
+
+    DATABASE_URL="sqlite:///%kernel.project_dir%/var/test.db"
+
+2. Připrav testovací databázi:
+
+    php bin/console --env=test doctrine:migrations:migrate -n
+    php bin/console --env=test doctrine:fixtures:load -n
+
+3. Spusť testy:
+
+    php bin/phpunit --testdox
+
+### Co se testuje
+
+| Oblast   | Test                                   | Očekávaný výsledek |
+| -------- | -------------------------------------- | ------------------ |
+| Frontend | Seznam produktů                        | 200                |
+| Frontend | Detail produktu `MUG-01`               | 200                |
+| Frontend | Neexistující SKU                       | 404                |
+| API      | `GET /api/products` vrací JSON         | 200                |
+| API      | `POST /api/products` s platnými daty   | 201                |
+| API      | `POST /api/products` s prázdným `name` | 422                |
+
 ## Co projekt umí
 
 - [x] Seznam a detail produktů (routing, controller, Twig)
