@@ -11,7 +11,7 @@
                 ({{ product.sku|sku_badge }}): {{ product.price|format_currency('CZK', {fraction_digit: 0}, locale='cs') }}
             </li>
         {% else %}
-            <li>Žádné produkty.</li>
+            <li>Zatím tu nic není</li>
         {% endfor %}
     </ul>
 {% endblock %}

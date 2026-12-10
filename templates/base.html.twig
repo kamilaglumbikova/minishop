@@ -25,7 +25,7 @@
             <div class="flash-success">{{ message }}</div>
         {% endfor %}
         <header>
-            <h1>Minishop</h1>
+            <a href="{{ path('product_list') }}" class="logo">MiniShop</a>
             <nav>
                 <a href="{{ path('product_list') }}" class="{{ route starts with 'product_'  ? 'active' }}">Seznam produktů</a>
                 <a href="{{ path('admin_product_list') }}" class="{{ route starts with 'admin_' ? 'active' }}">Administrace</a>
@@ -34,7 +34,7 @@
         
         {% block body %}{% endblock %}
         <footer>
-            <a href="/">Minishop</a>
+            <a href="{{ path('product_list') }}">Minishop</a>
             {{ "now"|date("Y") }}
         </footer>
     </body>
